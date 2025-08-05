@@ -1,0 +1,29 @@
+<div class="card">
+  <section class="card-text">
+    <div class="layout-row justify-content-around align-items-center">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate autocomplete="off">
+        <div class="mt-3 mb-5">
+          <input id="user-create__name" type="text" class="white large" formControlName="name" placeholder="Nombre"
+            [class.error]="form.get('name')?.invalid" />
+          <div id="user-create__name-error" class="form-hint error-text" *ngIf="form.get('name')?.invalid">
+            <span *ngIf="form.get('name')?.errors?.required">Name is required</span>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <input id="user-create__job" type="text" class="white large" formControlName="job" placeholder="Trabajo"
+            [class.error]="form.get('job')?.invalid" />
+          <div id="user-create__job-error" class="form-hint error-text" *ngIf="form.get('job')?.invalid">
+            <span *ngIf="form.get('job')?.errors?.required">Job is required</span>
+          </div>
+        </div>
+
+        <section class="card-actions">
+          <button id="user-create__btn-create" type="submit" [disabled]="form.invalid">
+            Crear usuario
+          </button>
+        </section>
+      </form>
+    </div>
+  </section>
+</div>

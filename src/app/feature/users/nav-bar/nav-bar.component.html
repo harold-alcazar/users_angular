@@ -1,0 +1,20 @@
+<div class="card">
+  <section class="card-text">
+  <div class="layout-row justify-content-end">
+
+    <a id="nav-bar__btn-list-user" class="btn btn-sm btn-outline-primary mr-10" [routerLink]="'/users/list'"
+      routerLinkActive="btn-primary text-white" [routerLinkActiveOptions]="{ exact: true }">
+      Listar usuarios
+    </a>
+
+    <a id="nav-bar__btn-create-user" class="btn btn-sm btn-outline-primary mr-10" [routerLink]="'/users/create'"
+      routerLinkActive="btn-primary text-white" [routerLinkActiveOptions]="{ exact: true }">
+      Crear usuario
+    </a>
+
+    <a id="nav-bar__btn-logout" class="btn btn-outline-danger btn-sm" (click)="logout()" href="#">
+      Cerrar sesión
+    </a>
+  </div>
+  </section>
+</div>

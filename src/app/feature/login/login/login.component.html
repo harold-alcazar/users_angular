@@ -1,0 +1,31 @@
+<div class="card">
+  <section class="card-text">
+    <div class="layout-row justify-content-around align-items-center">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate autocomplete="off">
+        <div class="mt-3 mb-5">
+          <input id="login__email" type="email" class="white large" formControlName="email" placeholder="Email" 
+            [class.error]="form.get('email')?.invalid"/>
+          <div id="login__email-error" class="form-hint error-text" *ngIf="form.get('email')?.invalid">
+            <span *ngIf="form.get('email')?.errors?.required">Email is required</span>
+            <span *ngIf="form.get('email')?.errors?.email">Email format invalid</span>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <input id="login__password" type="password" class="white large" formControlName="password" placeholder="Contraseña"
+            [class.error]="form.get('password')?.invalid"/>
+          <div id="login__password-error" class="form-hint error-text" *ngIf="form.get('password')?.invalid">
+            <span *ngIf="form.get('password')?.errors?.required">Password is required</span>
+            <span *ngIf="form.get('password')?.errors?.minlength">The minimum of characters will be 8</span>
+          </div>
+        </div>
+
+        <section class="card-actions">
+          <button id="login__btn-login" type="submit">
+            Iniciar sesión
+          </button>
+        </section>
+      </form>
+    </div>
+  </section>
+</div>
